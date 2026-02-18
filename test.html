@@ -1,0 +1,1027 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>K-Pop Merch | Магазин корейского мерча</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary: #ff4081;
+            --secondary: #3f51b5;
+            --dark: #1a1a2e;
+            --light: #f8f9fa;
+            --gray: #6c757d;
+        }
+        
+        body {
+            background-color: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        /* Header styles */
+        header {
+            background-color: var(--dark);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: white;
+            text-decoration: none;
+        }
+        
+        .logo i {
+            color: var(--primary);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            padding: 0.5rem 0;
+            position: relative;
+        }
+        
+        nav a:hover, nav a.active {
+            color: var(--primary);
+        }
+        
+        nav a.active:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background-color: var(--primary);
+        }
+        
+        .cart-icon {
+            position: relative;
+        }
+        
+        #cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background-color: var(--primary);
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+        
+        /* Main content */
+        main {
+            min-height: calc(100vh - 200px);
+            padding: 2rem 0;
+        }
+        
+        .page {
+            display: none;
+        }
+        
+        .page.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        h1 {
+            color: var(--dark);
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--primary);
+        }
+        
+        /* Home page */
+        .hero {
+            background: linear-gradient(rgba(26, 26, 46, 0.8), rgba(26, 26, 46, 0.9)), url('https://images.unsplash.com/photo-1511379938547-c1f69419868d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 4rem 2rem;
+            border-radius: 10px;
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        
+        .hero h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: var(--primary);
+            color: white;
+            padding: 0.8rem 2rem;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.2s;
+        }
+        
+        .btn:hover {
+            background-color: #e91e63;
+            transform: translateY(-2px);
+        }
+        
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .feature {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            text-align: center;
+            transition: transform 0.3s;
+        }
+        
+        .feature:hover {
+            transform: translateY(-5px);
+        }
+        
+        .feature i {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+        
+        /* Catalog page */
+        .categories {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        
+        .category-btn {
+            padding: 0.6rem 1.5rem;
+            background-color: white;
+            border: 1px solid #ddd;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+        
+        .category-btn:hover {
+            background-color: #f0f0f0;
+        }
+        
+        .category-btn.active {
+            background-color: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+        
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+        
+        .product-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .product-img {
+            height: 200px;
+            width: 100%;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .product-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        
+        .product-card:hover .product-img img {
+            transform: scale(1.05);
+        }
+        
+        .product-info {
+            padding: 1.5rem;
+        }
+        
+        .product-info h3 {
+            margin-bottom: 0.5rem;
+            color: var(--dark);
+        }
+        
+        .product-info p {
+            color: var(--gray);
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+        }
+        
+        .product-price {
+            font-weight: bold;
+            font-size: 1.2rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+        
+        .add-to-cart {
+            width: 100%;
+            padding: 0.8rem;
+            background-color: var(--secondary);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background-color 0.3s;
+        }
+        
+        .add-to-cart:hover {
+            background-color: #303f9f;
+        }
+        
+        /* About page */
+        .about-content {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .about-content p {
+            margin-bottom: 1rem;
+        }
+        
+        /* Contacts page */
+        .contacts-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .contact-info {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .contact-info h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+        
+        .contact-info ul {
+            list-style: none;
+        }
+        
+        .contact-info li {
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .contact-info i {
+            color: var(--primary);
+            width: 20px;
+        }
+        
+        /* Cart page */
+        .cart-container {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .cart-empty {
+            text-align: center;
+            padding: 3rem;
+            color: var(--gray);
+        }
+        
+        .cart-empty i {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            color: #ddd;
+        }
+        
+        .cart-items {
+            margin-bottom: 2rem;
+        }
+        
+        .cart-item {
+            display: flex;
+            align-items: center;
+            padding: 1.5rem 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .cart-item-img {
+            width: 100px;
+            height: 100px;
+            background-color: #f5f5f5;
+            border-radius: 5px;
+            overflow: hidden;
+            margin-right: 1.5rem;
+        }
+        
+        .cart-item-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .cart-item-info {
+            flex: 1;
+        }
+        
+        .cart-item-info h4 {
+            margin-bottom: 0.5rem;
+        }
+        
+        .cart-item-info p {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+        
+        .cart-item-price {
+            font-weight: bold;
+            font-size: 1.2rem;
+            color: var(--primary);
+        }
+        
+        .cart-item-remove {
+            background-color: #ffebee;
+            color: #f44336;
+            border: none;
+            border-radius: 5px;
+            padding: 0.5rem 1rem;
+            cursor: pointer;
+            font-weight: 600;
+        }
+        
+        .cart-summary {
+            text-align: right;
+            padding-top: 1.5rem;
+            border-top: 2px solid #eee;
+        }
+        
+        .cart-summary h3 {
+            margin-bottom: 1rem;
+        }
+        
+        .cart-total {
+            font-size: 1.5rem;
+            color: var(--primary);
+            font-weight: bold;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 2rem 0;
+            margin-top: 2rem;
+        }
+        
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+        }
+        
+        .social-links a {
+            color: white;
+            font-size: 1.5rem;
+            transition: color 0.3s;
+        }
+        
+        .social-links a:hover {
+            color: var(--primary);
+        }
+        
+        .copyright {
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            nav ul {
+                gap: 1rem;
+            }
+            
+            .hero h2 {
+                font-size: 2rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+            
+            .categories {
+                justify-content: center;
+            }
+            
+            .cart-item {
+                flex-direction: column;
+                text-align: center;
+                gap: 1rem;
+            }
+            
+            .cart-item-img {
+                margin-right: 0;
+                width: 150px;
+                height: 150px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <a href="#" class="logo" data-page="home">
+                    <i class="fas fa-crown"></i>
+                    K-Pop Merch
+                </a>
+                
+                <nav>
+                    <ul>
+                        <li><a href="#" class="nav-link active" data-page="home">Главная</a></li>
+                        <li><a href="#" class="nav-link" data-page="catalog">Каталог</a></li>
+                        <li><a href="#" class="nav-link" data-page="about">О нас</a></li>
+                        <li><a href="#" class="nav-link" data-page="contacts">Контакты</a></li>
+                        <li>
+                            <a href="#" class="nav-link cart-icon" data-page="cart">
+                                <i class="fas fa-shopping-cart"></i>
+                                <span id="cart-count">0</span>
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Home Page -->
+        <section id="home" class="page active">
+            <div class="hero">
+                <h2>Добро пожаловать в мир K-Pop мерча!</h2>
+                <p>Официальная атрибутика ваших любимых корейских групп: BTS, BLACKPINK, TWICE, EXO, Stray Kids и многих других. Только оригинальная продукция с доставкой по всей России.</p>
+                <a href="#" class="btn" data-page="catalog">Перейти в каталог</a>
+            </div>
+            
+            <h1>Почему выбирают нас?</h1>
+            <div class="features">
+                <div class="feature">
+                    <i class="fas fa-check-circle"></i>
+                    <h3>100% Оригинальная продукция</h3>
+                    <p>Все товары поставляются напрямую из Кореи, с официальных лицензий.</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-shipping-fast"></i>
+                    <h3>Быстрая доставка</h3>
+                    <p>Доставка по России от 7 дней. Самовывоз в Москве и Санкт-Петербурге.</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-headset"></i>
+                    <h3>Поддержка 24/7</h3>
+                    <p>Наша команда всегда готова ответить на ваши вопросы в любое время.</p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Catalog Page -->
+        <section id="catalog" class="page">
+            <h1>Каталог товаров</h1>
+            
+            <div class="categories">
+                <button class="category-btn active" data-category="all">Все товары</button>
+                <button class="category-btn" data-category="clothing">Одежда</button>
+                <button class="category-btn" data-category="albums">Альбомы</button>
+                <button class="category-btn" data-category="lightsticks">Лайтстики</button>
+                <button class="category-btn" data-category="accessories">Аксессуары</button>
+            </div>
+            
+            <div class="products-grid" id="products-container">
+                <!-- Products will be generated by JavaScript -->
+            </div>
+        </section>
+        
+        <!-- About Page -->
+        <section id="about" class="page">
+            <h1>О нас</h1>
+            <div class="about-content">
+                <p>Добро пожаловать в K-Pop Merch — ваш главный источник аутентичной корейской атрибутики в России!</p>
+                <p>Наш магазин был основан в 2018 году страстными поклонниками K-Pop, которые хотели сделать оригинальный мерч более доступным для российских фанатов. Мы начинали с небольших поставок альбомов и фотокарт, а сегодня предлагаем широкий ассортимент товаров от одежды до коллекционных лайтстиков.</p>
+                <p>Мы сотрудничаем напрямую с официальными дистрибьюторами в Южной Корее, поэтому можем гарантировать подлинность каждого товара в нашем магазине. Все продукты поставляются с полным комплектом включений (фотокарты, постеры, наклейки и т.д.) точно так же, как если бы вы покупали их в Корее.</p>
+                <p>Наша миссия — создавать сообщество российских K-Pop фанатов, обеспечивая их качественной продукцией и отличным сервисом. Мы регулярно участвуем в фан-мероприятиях, проводим розыгрыши и предоставляем скидки постоянным клиентам.</p>
+                <p>Спасибо, что выбираете нас! Мы ценим каждого клиента и стремимся сделать ваш шопинг приятным и запоминающимся.</p>
+            </div>
+        </section>
+        
+        <!-- Contacts Page -->
+        <section id="contacts" class="page">
+            <h1>Контакты</h1>
+            <div class="contacts-content">
+                <div class="contact-info">
+                    <h3>Наши контакты</h3>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> <span>Москва, ул. Арбат, 25</span></li>
+                        <li><i class="fas fa-phone"></i> <span>+7 (999) 123-45-67</span></li>
+                        <li><i class="fas fa-envelope"></i> <span>info@kpopmerch.ru</span></li>
+                        <li><i class="fas fa-clock"></i> <span>Пн-Пт: 10:00-20:00, Сб-Вс: 11:00-19:00</span></li>
+                    </ul>
+                </div>
+                
+                <div class="contact-info">
+                    <h3>Оформить заказ</h3>
+                    <p>Для оформления заказа вы можете:</p>
+                    <ul>
+                        <li><i class="fas fa-shopping-cart"></i> <span>Добавить товары в корзину на сайте и оформить заказ онлайн</span></li>
+                        <li><i class="fab fa-whatsapp"></i> <span>Написать нам в WhatsApp: +7 (999) 123-45-67</span></li>
+                        <li><i class="fab fa-telegram"></i> <span>Написать в Telegram: @kpopmerch_ru</span></li>
+                        <li><i class="fas fa-envelope"></i> <span>Отправить письмо на info@kpopmerch.ru с перечнем товаров</span></li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Cart Page -->
+        <section id="cart" class="page">
+            <h1>Корзина</h1>
+            <div class="cart-container">
+                <div id="cart-empty" class="cart-empty">
+                    <i class="fas fa-shopping-cart"></i>
+                    <h3>Ваша корзина пуста</h3>
+                    <p>Добавьте товары из каталога, чтобы сделать заказ</p>
+                    <a href="#" class="btn" data-page="catalog">Перейти в каталог</a>
+                </div>
+                
+                <div id="cart-content" style="display: none;">
+                    <div class="cart-items" id="cart-items">
+                        <!-- Cart items will be generated by JavaScript -->
+                    </div>
+                    
+                    <div class="cart-summary">
+                        <h3>Итого: <span class="cart-total" id="cart-total">0</span> ₽</h3>
+                        <button class="btn" id="checkout-btn">Оформить заказ</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <a href="#" class="logo" data-page="home">
+                    <i class="fas fa-crown"></i>
+                    K-Pop Merch
+                </a>
+                
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-vk"></i></a>
+                    <a href="#"><i class="fab fa-telegram"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+                
+                <p class="copyright">© 2023 K-Pop Merch. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Data for products with image URLs
+        // ВНИМАНИЕ: Замените эти URL на пути к вашим собственным изображениям
+        const products = [
+            { 
+                id: 1, 
+                name: "Футболка BTS", 
+                category: "clothing", 
+                price: 2499, 
+                image: "images/products/bts-tshirt.jpg" 
+            },
+            { 
+                id: 2, 
+                name: "Худи BLACKPINK", 
+                category: "clothing", 
+                price: 5499, 
+                image: "images/products/blackpink-hoodie.jpg" 
+            },
+            { 
+                id: 3, 
+                name: "Альбом TWICE 'READY TO BE'", 
+                category: "albums", 
+                price: 1899, 
+                image: "images/products/twice-album.jpg" 
+            },
+            { 
+                id: 4, 
+                name: "Альбом Stray Kids '5-STAR'", 
+                category: "albums", 
+                price: 1999, 
+                image: "images/products/straykids-album.jpg" 
+            },
+            { 
+                id: 5, 
+                name: "Лайтстик BTS Army Bomb", 
+                category: "lightsticks", 
+                price: 6999, 
+                image: "images/products/bts-lightstick.jpg" 
+            },
+            { 
+                id: 6, 
+                name: "Лайтстик BLACKPINK", 
+                category: "lightsticks", 
+                price: 7499, 
+                image: "images/products/blackpink-lightstick.jpg" 
+            },
+            { 
+                id: 7, 
+                name: "Брелок TXT", 
+                category: "accessories", 
+                price: 899, 
+                image: "images/products/txt-keychain.jpg" 
+            },
+            { 
+                id: 8, 
+                name: "Фотокарты EXO (набор)", 
+                category: "accessories", 
+                price: 1499, 
+                image: "images/products/exo-photocards.jpg" 
+            },
+            { 
+                id: 9, 
+                name: "Кепка Stray Kids", 
+                category: "clothing", 
+                price: 2999, 
+                image: "images/products/straykids-cap.jpg" 
+            },
+            { 
+                id: 10, 
+                name: "Альбом NewJeans 'Get Up'", 
+                category: "albums", 
+                price: 1799, 
+                image: "images/products/newjeans-album.jpg" 
+            },
+            { 
+                id: 11, 
+                name: "Постер ITZY", 
+                category: "accessories", 
+                price: 699, 
+                image: "images/products/itzy-poster.jpg" 
+            },
+            { 
+                id: 12, 
+                name: "Рюкзак BTS", 
+                category: "accessories", 
+                price: 4999, 
+                image: "images/products/bts-backpack.jpg" 
+            }
+        ];
+
+        // Cart state
+        let cart = [];
+        let cartCount = 0;
+        
+        // DOM elements
+        const pages = document.querySelectorAll('.page');
+        const navLinks = document.querySelectorAll('.nav-link');
+        const cartCountElement = document.getElementById('cart-count');
+        const productsContainer = document.getElementById('products-container');
+        const categoryButtons = document.querySelectorAll('.category-btn');
+        const cartEmptyElement = document.getElementById('cart-empty');
+        const cartContentElement = document.getElementById('cart-content');
+        const cartItemsElement = document.getElementById('cart-items');
+        const cartTotalElement = document.getElementById('cart-total');
+        const checkoutBtn = document.getElementById('checkout-btn');
+        
+        // Initialize the page
+        document.addEventListener('DOMContentLoaded', function() {
+            // Load cart from localStorage if exists
+            const savedCart = localStorage.getItem('kpopMerchCart');
+            if (savedCart) {
+                cart = JSON.parse(savedCart);
+                updateCartCount();
+            }
+            
+            // Render products
+            renderProducts('all');
+            
+            // Setup event listeners
+            setupEventListeners();
+        });
+        
+        // Setup all event listeners
+        function setupEventListeners() {
+            // Navigation
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const pageId = this.getAttribute('data-page');
+                    navigateToPage(pageId);
+                    
+                    // Update active nav link
+                    navLinks.forEach(navLink => navLink.classList.remove('active'));
+                    this.classList.add('active');
+                });
+            });
+            
+            // Category buttons
+            categoryButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const category = this.getAttribute('data-category');
+                    
+                    // Update active category button
+                    categoryButtons.forEach(btn => btn.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // Render products for this category
+                    renderProducts(category);
+                });
+            });
+            
+            // Checkout button
+            checkoutBtn.addEventListener('click', function() {
+                if (cart.length > 0) {
+                    alert(`Заказ оформлен! Сумма: ${calculateCartTotal()} ₽. Спасибо за покупку!`);
+                    cart = [];
+                    updateCart();
+                    navigateToPage('home');
+                    
+                    // Update active nav link
+                    navLinks.forEach(navLink => navLink.classList.remove('active'));
+                    document.querySelector('[data-page="home"]').classList.add('active');
+                }
+            });
+        }
+        
+        // Navigate to a page
+        function navigateToPage(pageId) {
+            // Hide all pages
+            pages.forEach(page => page.classList.remove('active'));
+            
+            // Show the selected page
+            document.getElementById(pageId).classList.add('active');
+            
+            // If navigating to cart, update cart display
+            if (pageId === 'cart') {
+                updateCartDisplay();
+            }
+        }
+        
+        // Render products based on category
+        function renderProducts(category) {
+            // Clear container
+            productsContainer.innerHTML = '';
+            
+            // Filter products by category
+            let filteredProducts = products;
+            if (category !== 'all') {
+                filteredProducts = products.filter(product => product.category === category);
+            }
+            
+            // Create product cards
+            filteredProducts.forEach(product => {
+                const productCard = document.createElement('div');
+                productCard.className = 'product-card';
+                productCard.innerHTML = `
+                    <div class="product-img">
+                        <img src="${product.image}" alt="${product.name}" onerror="this.src='https://via.placeholder.com/300x200?text=Фото+товара'">
+                    </div>
+                    <div class="product-info">
+                        <h3>${product.name}</h3>
+                        <div class="product-price">${product.price.toLocaleString()} ₽</div>
+                        <button class="add-to-cart" data-id="${product.id}">Добавить в корзину</button>
+                    </div>
+                `;
+                
+                productsContainer.appendChild(productCard);
+            });
+            
+            // Add event listeners to "Add to cart" buttons
+            document.querySelectorAll('.add-to-cart').forEach(button => {
+                button.addEventListener('click', function() {
+                    const productId = parseInt(this.getAttribute('data-id'));
+                    addToCart(productId);
+                });
+            });
+        }
+        
+        // Add product to cart
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            
+            if (product) {
+                // Check if product already in cart
+                const existingItem = cart.find(item => item.id === productId);
+                
+                if (existingItem) {
+                    existingItem.quantity += 1;
+                } else {
+                    cart.push({
+                        id: product.id,
+                        name: product.name,
+                        price: product.price,
+                        image: product.image,
+                        quantity: 1
+                    });
+                }
+                
+                // Update cart
+                updateCart();
+                
+                // Show confirmation
+                const addButton = document.querySelector(`.add-to-cart[data-id="${productId}"]`);
+                const originalText = addButton.textContent;
+                addButton.textContent = 'Добавлено!';
+                addButton.style.backgroundColor = '#4CAF50';
+                
+                setTimeout(() => {
+                    addButton.textContent = originalText;
+                    addButton.style.backgroundColor = '';
+                }, 1000);
+            }
+        }
+        
+        // Update cart count and save to localStorage
+        function updateCart() {
+            // Calculate total items
+            cartCount = cart.reduce((total, item) => total + item.quantity, 0);
+            
+            // Update cart count display
+            updateCartCount();
+            
+            // Save cart to localStorage
+            localStorage.setItem('kpopMerchCart', JSON.stringify(cart));
+            
+            // If on cart page, update display
+            if (document.getElementById('cart').classList.contains('active')) {
+                updateCartDisplay();
+            }
+        }
+        
+        // Update cart count in the header
+        function updateCartCount() {
+            cartCountElement.textContent = cartCount;
+        }
+        
+        // Update cart display on cart page
+        function updateCartDisplay() {
+            if (cart.length === 0) {
+                cartEmptyElement.style.display = 'block';
+                cartContentElement.style.display = 'none';
+            } else {
+                cartEmptyElement.style.display = 'none';
+                cartContentElement.style.display = 'block';
+                
+                // Clear cart items
+                cartItemsElement.innerHTML = '';
+                
+                // Add cart items
+                cart.forEach(item => {
+                    const cartItem = document.createElement('div');
+                    cartItem.className = 'cart-item';
+                    cartItem.innerHTML = `
+                        <div class="cart-item-img">
+                            <img src="${item.image}" alt="${item.name}" onerror="this.src='https://via.placeholder.com/100x100?text=Товар'">
+                        </div>
+                        <div class="cart-item-info">
+                            <h4>${item.name}</h4>
+                            <p>Количество: ${item.quantity}</p>
+                        </div>
+                        <div class="cart-item-price">${(item.price * item.quantity).toLocaleString()} ₽</div>
+                        <button class="cart-item-remove" data-id="${item.id}">Удалить</button>
+                    `;
+                    
+                    cartItemsElement.appendChild(cartItem);
+                });
+                
+                // Update total
+                cartTotalElement.textContent = calculateCartTotal().toLocaleString();
+                
+                // Add event listeners to remove buttons
+                document.querySelectorAll('.cart-item-remove').forEach(button => {
+                    button.addEventListener('click', function() {
+                        const productId = parseInt(this.getAttribute('data-id'));
+                        removeFromCart(productId);
+                    });
+                });
+            }
+        }
+        
+        // Remove item from cart
+        function removeFromCart(productId) {
+            cart = cart.filter(item => item.id !== productId);
+            updateCart();
+        }
+        
+        // Calculate cart total
+        function calculateCartTotal() {
+            return cart.reduce((total, item) => total + (item.price * item.quantity), 0);
+        }
+        
+        // Logo click event
+        document.querySelectorAll('.logo').forEach(logo => {
+            logo.addEventListener('click', function(e) {
+                e.preventDefault();
+                navigateToPage('home');
+                
+                // Update active nav link
+                navLinks.forEach(navLink => navLink.classList.remove('active'));
+                document.querySelector('[data-page="home"]').classList.add('active');
+            });
+        });
+    </script>
+</body>
+</html>

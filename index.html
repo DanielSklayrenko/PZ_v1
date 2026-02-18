@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>K-Merch - Магазин корейского мерча</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Шапка -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">K-Merch</div>
+                <nav>
+                    <ul>
+                        <li><a href="#" class="nav-link" data-page="home">Главная</a></li>
+                        <li><a href="#" class="nav-link" data-page="catalog">Каталог</a></li>
+                        <li><a href="#" class="nav-link" data-page="about">О нас</a></li>
+                        <li><a href="#" class="nav-link" data-page="contact">Контакты</a></li>
+                    </ul>
+                </nav>
+                <div class="cart-icon">
+                    <span>🛒</span>
+                    <span class="cart-count">0</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Основной контент -->
+    <main>
+        <!-- Главная страница -->
+        <section id="home" class="page active">
+            <div class="hero">
+                <div class="container">
+                    <h1>Добро пожаловать в K-Merch</h1>
+                    <p>Официальный мерч ваших любимых корейских айдолов и групп</p>
+                    <button class="cta-button">Смотреть коллекцию</button>
+                </div>
+            </div>
+            
+            <div class="container">
+                <div class="featured-products">
+                    <h2>Популярные товары</h2>
+                    <div class="products-grid">
+                        <!-- Товар 1 -->
+                        <div class="product-card">
+                            <div class="product-image">
+                                <img src="images/products/lightstick-bts.jpg" alt="Lightstick BTS">
+                            </div>
+                            <div class="product-info">
+                                <h3>Lightstick BTS</h3>
+                                <p>Официальный лайтстик группы BTS</p>
+                                <span class="price">4,999 ₽</span>
+                                <button class="add-to-cart">В корзину</button>
+                            </div>
+                        </div>
+                        
+                        <!-- Товар 2 -->
+                        <div class="product-card">
+                            <div class="product-image">
+                                <img src="images/products/hoodie-blackpink.jpg" alt="Худи BLACKPINK">
+                            </div>
+                            <div class="product-info">
+                                <h3>Худи BLACKPINK</h3>
+                                <p>Официальный мерч группы BLACKPINK</p>
+                                <span class="price">3,499 ₽</span>
+                                <button class="add-to-cart">В корзину</button>
+                            </div>
+                        </div>
+                        
+                        <!-- Товар 3 -->
+                        <div class="product-card">
+                            <div class="product-image">
+                                <img src="images/products/album-twice.jpg" alt="Альбом TWICE">
+                            </div>
+                            <div class="product-info">
+                                <h3>Альбом TWICE</h3>
+                                <p>Официальный альбом с фотокарточками</p>
+                                <span class="price">2,199 ₽</span>
+                                <button class="add-to-cart">В корзину</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Страница каталога -->
+        <section id="catalog" class="page">
+            <div class="container">
+                <h1>Каталог товаров</h1>
+                <div class="filters">
+                    <button class="filter-btn active" data-filter="all">Все</button>
+                    <button class="filter-btn" data-filter="clothing">Одежда</button>
+                    <button class="filter-btn" data-filter="albums">Альбомы</button>
+                    <button class="filter-btn" data-filter="lightsticks">Лайтстики</button>
+                    <button class="filter-btn" data-filter="accessories">Аксессуары</button>
+                </div>
+                
+                <div class="catalog-grid">
+                    <!-- Товары будут добавляться через JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Страница "О нас" -->
+        <section id="about" class="page">
+            <div class="container">
+                <h1>О нашем магазине</h1>
+                <div class="about-content">
+                    <div class="about-text">
+                        <h2>K-Merch - официальный мерч корейских айдолов</h2>
+                        <p>Мы сотрудничаем напрямую с корейскими развлекательными компаниями, чтобы предложить вам 100% оригинальную продукцию.</p>
+                        
+                        <div class="features">
+                            <div class="feature">
+                                <h3>🚚 Быстрая доставка</h3>
+                                <p>Доставляем заказы по всей России за 7-14 дней</p>
+                            </div>
+                            <div class="feature">
+                                <h3>✅ Гарантия подлинности</h3>
+                                <p>Все товары сопровождаются сертификатами подлинности</p>
+                            </div>
+                            <div class="feature">
+                                <h3>💬 Поддержка 24/7</h3>
+                                <p>Наша команда всегда готова ответить на ваши вопросы</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="about-image">
+                        <img src="images/about/store.jpg" alt="Наш магазин">
+                    </div>
+                </div>
+                
+                <div class="brands-section">
+                    <h2>Мы работаем с брендами</h2>
+                    <div class="brands-grid">
+                        <div class="brand-logo">
+                            <img src="images/brands/hybe.png" alt="HYBE">
+                        </div>
+                        <div class="brand-logo">
+                            <img src="images/brands/yg.png" alt="YG">
+                        </div>
+                        <div class="brand-logo">
+                            <img src="images/brands/jyp.png" alt="JYP">
+                        </div>
+                        <div class="brand-logo">
+                            <img src="images/brands/sm.png" alt="SM">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Страница контактов -->
+        <section id="contact" class="page">
+            <div class="container">
+                <h1>Контакты</h1>
+                <div class="contact-content">
+                    <div class="contact-info">
+                        <h2>Свяжитесь с нами</h2>
+                        <div class="contact-item">
+                            <h3>📞 Телефон</h3>
+                            <p>+7 (999) 123-45-67</p>
+                        </div>
+                        <div class="contact-item">
+                            <h3>✉️ Email</h3>
+                            <p>info@k-merch.ru</p>
+                        </div>
+                        <div class="contact-item">
+                            <h3>📍 Адрес</h3>
+                            <p>Москва, ул. Корейская, д. 15</p>
+                        </div>
+                        <div class="contact-item">
+                            <h3>🕒 Время работы</h3>
+                            <p>Пн-Вс: 10:00 - 22:00</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-form">
+                        <h2>Напишите нам</h2>
+                        <form id="contactForm">
+                            <input type="text" placeholder="Ваше имя" required>
+                            <input type="email" placeholder="Ваш email" required>
+                            <textarea placeholder="Ваше сообщение" rows="5" required></textarea>
+                            <button type="submit">Отправить сообщение</button>
+                        </form>
+                    </div>
+                </div>
+                
+                <div class="map-section">
+                    <img src="images/map.jpg" alt="Карта">
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Подвал -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>K-Merch</h3>
+                    <p>Официальный магазин корейского мерча в России</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Меню</h4>
+                    <ul>
+                        <li><a href="#" class="nav-link" data-page="home">Главная</a></li>
+                        <li><a href="#" class="nav-link" data-page="catalog">Каталог</a></li>
+                        <li><a href="#" class="nav-link" data-page="about">О нас</a></li>
+                        <li><a href="#" class="nav-link" data-page="contact">Контакты</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Социальные сети</h4>
+                    <div class="social-links">
+                        <a href="#">VK</a>
+                        <a href="#">Telegram</a>
+                        <a href="#">Instagram</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 K-Merch. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
